@@ -12,10 +12,10 @@ import hashlib
 # If not set, the script falls back to the GITHUB_TOKEN that GitHub Actions
 # provides automatically (limited to the current repo).
 def _token():
-    tok = os.environ.get('ACCESS_TOKEN', '').strip()
-    return tok if tok else os.environ.get('GITHUB_TOKEN', '')
+    tok = (os.environ.get('ACCESS_TOKEN') or '').strip()
+    return tok if tok else (os.environ.get('GITHUB_TOKEN') or '').strip()
 HEADERS = {'authorization': 'token ' + _token()}
-USER_NAME = os.environ.get('USER_NAME', 'ZakITx')
+USER_NAME = (os.environ.get('USER_NAME') or '').strip() or 'ZakITx'
 QUERY_COUNT = {'user_getter': 0, 'follower_getter': 0, 'graph_repos_stars': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
 
 
