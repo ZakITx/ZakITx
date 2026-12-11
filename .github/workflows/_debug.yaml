@@ -1,0 +1,29 @@
+name: token-debug
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: diag
+        env:
+          GT: ${{ github.token }}
+        run: |-
+          echo "GITHUB_TOKEN len: ${#GT}"
+          echo "github.token via env GITHUB_TOKEN len:"
+          python3 - <<'PY'
+          import os, requests
+          gt = os.environ.get('GITHUB_TOKEN','')
+          print('env GITHUB_TOKEN len:', len(gt), 'prefix:', gt[:7]+'...')
+          r = requests.post('https://api.github.com/graphql',
+              json={'query':'{ viewer { login } }'},
+              headers={'authorization':'token '+gt}, timeout=30)
+          print('viewer query status:', r.status_code)
+          print('viewer query body:', r.text[:200])
+          PY
