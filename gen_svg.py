@@ -12,48 +12,54 @@ Static identity card (no stats section). Layout rules:
 """
 
 AVATAR = [
-    "#*++#*##*###%####%###%%#*####**##+",
-    "**+*##%*#######*+++++*%%%#%%***##+",
-    "***#*%%*#%%#****+++++=:-+#%%%#**#+",
-    "=*#*###%%%*++-::-+*++*.   -*%##*#*",
-    "#++###%%+:        =+*-     .+%##*+",
-    "%%#+##%#-        .+*+.     :++%##+",
-    "*%%*+#%=..       =**+      :=:%%%+",
-    "*+#%%*%- -       +=...     -- +%%+",
-    "%%+*%%*: --        +.*-.   -: -*%*",
-    "%%%**#+  .=       .+:.- =- * =*=%#",
-    "%%%%*-.   -.     -=-++**##:-:=:-#*",
-    "%%=*-: .  ..  :: =#####*+*  -. -- ",
-    "=- -.::   .:   : =*+#*++#*-#%%-.:-",
-    " . -..: .  .. .::     -%%%%%### ::",
-    "  .- -. ::        ::. %%%%%%%%#= :",
-    "   :..=:.:-=:   ...  :%%%%%%=*#-  ",
+    'cocdcoooooooooooolllllolllloocloooooooooococ',
+    'coccoooocoolllloloollllllllooollllooooooococ',
+    'coooooocdoolollllolocoodcccolocolloooooooooc',
+    'oococoodollocolooddkxxkxkxkklNlloolooloooooc',
+    'oooooooollodccccdcoccdxkkkkkkMWWMNoooolooocd',
+    'ccoooooloocccooNMMWWWMldkxxdlMWWWWWlcllloooc',
+    'OxcoolllooocNMWWWMWMWWWlxxxkMWWWWWWMcolllooc',
+    'xOxclllllodlWWWWMMWWWMMdkkxoWWWWWMWNkooollod',
+    'd:,xoolloollWWWWWMMWMMlxkkxNWWWWMMWlxooolloc',
+    'od000clcccMllWWWWWWWWWokkxdMWWWWMWWlxNoolocc',
+    'olc0;0dckcMNcWWWMMWWWWcklNNlMWWWWWWlkNMlodoc',
+    'ooook;.kcoMMdcMWWMWWWWMNooNdkllMWWWNdMWooclc',
+    'odcodkxOdNWMokMWWWWMWMMMcklcdllNMWMddWokcooc',
+    'cdcdcccclNWMlkNWWWMMWNllNloNNlMoklNxllxkcodd',
+    'xddxkdooNNMWMcNWWWWNMWocolcddccx0olcNkclNccd',
+    'x0xocdolMNMMWNoMWWNMWWNxOxkkx;cldlMNcNWWNdoN',
+    'kdNldNooNoMWWWWMMWWXWWl;0dO0dkdckNMllxcNlllM',
+    'NcMNooNlNWWWWWXWWWWXXWNclckclolkkodx:;koNloo',
+    'WNlMclNllMMXWMWXWWNNNlNMMMNNNoxO;,,:kcxxNNlM',
+    "WWMloMoNlNloMMMMMMNNMMMNllNNo.dO:.'kk;dkoNMN",
+    'WWMMlMMcNlMloNNNNNNNNNllllNMc;x, :0;0d:kcllN',
+    'WWWWMlWNoNoWMlooNMNNMMMMMWWNdxOx0;xkllccNMWX',
 ]
 
 FS   = 14
 CW   = 8.43
-AV_FS = 13
-AV_LH = 19
+AV_FS = 12
+AV_LH = 15
 AV_X  = 22
-AV_Y0 = 90
+AV_Y0 = 55
 X    = 380
 VAL  = 648
-W, H = 985, 420
+W, H = 985, 432
 
 ROWS = [
-    (52,  'name', 'Zakary Azmani'),
-    (96,  'key',  ('OS', 'macOS, Linux')),
-    (118, 'key',  ('Location', 'Paris, FR')),
-    (140, 'key',  ('Role', 'AI / LLM Engineer')),
-    (162, 'key',  ('IDE', 'VSCode')),
-    (202, 'key',  ('Languages.Programming', 'Python, TypeScript, SQL')),
-    (224, 'key',  ('Languages.Computer', 'HTML, CSS, YAML, JSON')),
-    (246, 'key',  ('Languages.Human', 'French, English')),
-    (286, 'key',  ('Hobbies.Software', 'LLM Engineering, Open Source')),
-    (308, 'key',  ('Hobbies.Hardware', 'Homelab, Mechanical Keyboards')),
-    (348, 'sec',  'Contact'),
-    (374, 'key',  ('Email', 'zakary.azmani@icloud.com')),
-    (396, 'key',  ('GitHub', 'ZakITx')),
+    (72,  'name', 'Zakary Azmani'),
+    (116, 'key',  ('OS', 'macOS, Linux')),
+    (138, 'key',  ('Location', 'Paris, FR')),
+    (160, 'key',  ('Role', 'AI / LLM Engineer')),
+    (182, 'key',  ('IDE', 'VSCode')),
+    (222, 'key',  ('Languages.Programming', 'Python, TypeScript, SQL')),
+    (244, 'key',  ('Languages.Computer', 'HTML, CSS, YAML, JSON')),
+    (266, 'key',  ('Languages.Human', 'French, English')),
+    (306, 'key',  ('Hobbies.Software', 'LLM Engineering, Open Source')),
+    (328, 'key',  ('Hobbies.Hardware', 'Homelab, Mechanical Keyboards')),
+    (368, 'sec',  'Contact'),
+    (394, 'key',  ('Email', 'zakary.azmani@icloud.com')),
+    (416, 'key',  ('GitHub', 'ZakITx')),
 ]
 
 THEMES = {
