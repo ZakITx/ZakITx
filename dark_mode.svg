@@ -1,7 +1,7 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" font-family="monospace" font-size="14">
-<rect width="985" height="530" fill="#161b22" rx="15"/>
-<text x="22" y="106" fill="#ffa657" font-size="13">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="420" font-family="monospace" font-size="14">
+<rect width="985" height="420" fill="#161b22" rx="15"/>
+<text x="22" y="90" fill="#ffa657" font-size="13">
 <tspan x="22" dy="0">#*++#*##*###%####%###%%#*####**##+</tspan>
 <tspan x="22" dy="19">**+*##%*#######*+++++*%%%#%%***##+</tspan>
 <tspan x="22" dy="19">***#*%%*#%%#****+++++=:-+#%%%#**#+</tspan>
@@ -19,24 +19,17 @@
 <tspan x="22" dy="19">  .- -. ::        ::. %%%%%%%%#= :</tspan>
 <tspan x="22" dy="19">   :..=:.:-=:   ...  :%%%%%%=*#-  </tspan>
 </text>
-<text x="380" y="44" font-size="18" font-weight="bold" fill="#c9d1d9">Zakary Azmani</text>
-<text x="380" y="74" fill="#484f58">. </text><text x="396" y="74" fill="#ffa657">OS</text><text x="412" y="74" fill="#484f58">:</text><text x="400" y="74" fill="#484f58">.............................</text><text x="648" y="74" fill="#a5d6ff">macOS, Linux</text>
-<text x="380" y="92" fill="#484f58">. </text><text x="396" y="92" fill="#ffa657">Location</text><text x="463" y="92" fill="#484f58">:</text><text x="451" y="92" fill="#484f58">.......................</text><text x="648" y="92" fill="#a5d6ff">Paris, FR</text>
-<text x="380" y="110" fill="#484f58">. </text><text x="396" y="110" fill="#ffa657">Role</text><text x="429" y="110" fill="#484f58">:</text><text x="417" y="110" fill="#484f58">...........................</text><text x="648" y="110" fill="#a5d6ff">AI / LLM Engineer</text>
-<text x="380" y="128" fill="#484f58">. </text><text x="396" y="128" fill="#ffa657">IDE</text><text x="421" y="128" fill="#484f58">:</text><text x="409" y="128" fill="#484f58">............................</text><text x="648" y="128" fill="#a5d6ff">VSCode</text>
-<text x="380" y="146" fill="#484f58">. </text><text x="396" y="146" fill="#ffa657">Languages.Programming</text><text x="573" y="146" fill="#484f58">:</text><text x="561" y="146" fill="#484f58">..........</text><text x="648" y="146" fill="#a5d6ff">Python, TypeScript, SQL</text>
-<text x="380" y="164" fill="#484f58">. </text><text x="396" y="164" fill="#ffa657">Languages.Computer</text><text x="547" y="164" fill="#484f58">:</text><text x="535" y="164" fill="#484f58">.............</text><text x="648" y="164" fill="#a5d6ff">HTML, CSS, YAML, JSON</text>
-<text x="380" y="182" fill="#484f58">. </text><text x="396" y="182" fill="#ffa657">Languages.Human</text><text x="522" y="182" fill="#484f58">:</text><text x="510" y="182" fill="#484f58">................</text><text x="648" y="182" fill="#a5d6ff">French, English</text>
-<text x="380" y="200" fill="#484f58">. </text><text x="396" y="200" fill="#ffa657">Hobbies.Software</text><text x="530" y="200" fill="#484f58">:</text><text x="518" y="200" fill="#484f58">...............</text><text x="648" y="200" fill="#a5d6ff">LLM Engineering, Open Source</text>
-<text x="380" y="218" fill="#484f58">. </text><text x="396" y="218" fill="#ffa657">Hobbies.Hardware</text><text x="530" y="218" fill="#484f58">:</text><text x="518" y="218" fill="#484f58">...............</text><text x="648" y="218" fill="#a5d6ff">Homelab, Mechanical Keyboards</text>
-<text x="380" y="250" font-weight="bold" fill="#c9d1d9">- Contact -</text>
-<text x="380" y="272" fill="#484f58">. </text><text x="396" y="272" fill="#ffa657">Email</text><text x="438" y="272" fill="#484f58">:</text><text x="426" y="272" fill="#484f58">..........................</text><text x="648" y="272" fill="#a5d6ff">zakary.azmani@icloud.com</text>
-<text x="380" y="290" fill="#484f58">. </text><text x="396" y="290" fill="#ffa657">GitHub</text><text x="446" y="290" fill="#484f58">:</text><text x="434" y="290" fill="#484f58">.........................</text><text x="648" y="290" fill="#a5d6ff">ZakITx</text>
-<text x="380" y="322" font-weight="bold" fill="#c9d1d9">- GitHub Stats -</text>
-<text x="380" y="344" fill="#ffa657">Repos</text><text x="422" y="344" fill="#484f58">:</text><text x="426" y="344" fill="#484f58">..........................</text><text x="648" y="344" fill="#a5d6ff" id="repo_data">7</text>
-<text x="380" y="362" fill="#ffa657">Stars</text><text x="422" y="362" fill="#484f58">:</text><text x="426" y="362" fill="#484f58">..........................</text><text x="648" y="362" fill="#a5d6ff" id="star_data">0</text>
-<text x="380" y="380" fill="#ffa657">Commits</text><text x="439" y="380" fill="#484f58">:</text><text x="443" y="380" fill="#484f58">........................</text><text x="648" y="380" fill="#a5d6ff" id="commit_data">62</text>
-<text x="380" y="398" fill="#ffa657">Contributed</text><text x="472" y="398" fill="#484f58">:</text><text x="476" y="398" fill="#484f58">....................</text><text x="648" y="398" fill="#a5d6ff" id="contrib_data">8</text>
-<text x="380" y="416" fill="#ffa657">Followers</text><text x="455" y="416" fill="#484f58">:</text><text x="459" y="416" fill="#484f58">......................</text><text x="648" y="416" fill="#a5d6ff" id="follower_data">2</text>
-<text x="380" y="434" fill="#ffa657">Lines of Code</text><text x="489" y="434" fill="#484f58">:</text><text x="493" y="434" fill="#484f58">..................</text><text x="648" y="434" fill="#a5d6ff" id="loc_data">17,688</text><text x="706" y="434" fill="#484f58">(+</text><text x="726" y="434" fill="#3fb950" id="loc_add">20,751</text><text x="774" y="434" fill="#484f58"> -</text><text x="794" y="434" fill="#f85149" id="loc_del">3,063</text><text x="844" y="434" fill="#484f58">)</text>
+<text x="380" y="52" font-size="18" font-weight="bold" fill="#c9d1d9">Zakary Azmani</text>
+<text x="380" y="96" fill="#484f58">. </text><text x="396" y="96" fill="#ffa657">OS</text><text x="412" y="96" fill="#484f58">:</text><text x="418" y="96" fill="#484f58">.............................</text><text x="648" y="96" fill="#a5d6ff">macOS, Linux</text>
+<text x="380" y="118" fill="#484f58">. </text><text x="396" y="118" fill="#ffa657">Location</text><text x="463" y="118" fill="#484f58">:</text><text x="469" y="118" fill="#484f58">.......................</text><text x="648" y="118" fill="#a5d6ff">Paris, FR</text>
+<text x="380" y="140" fill="#484f58">. </text><text x="396" y="140" fill="#ffa657">Role</text><text x="429" y="140" fill="#484f58">:</text><text x="435" y="140" fill="#484f58">...........................</text><text x="648" y="140" fill="#a5d6ff">AI / LLM Engineer</text>
+<text x="380" y="162" fill="#484f58">. </text><text x="396" y="162" fill="#ffa657">IDE</text><text x="421" y="162" fill="#484f58">:</text><text x="427" y="162" fill="#484f58">............................</text><text x="648" y="162" fill="#a5d6ff">VSCode</text>
+<text x="380" y="202" fill="#484f58">. </text><text x="396" y="202" fill="#ffa657">Languages.Programming</text><text x="573" y="202" fill="#484f58">:</text><text x="579" y="202" fill="#484f58">..........</text><text x="648" y="202" fill="#a5d6ff">Python, TypeScript, SQL</text>
+<text x="380" y="224" fill="#484f58">. </text><text x="396" y="224" fill="#ffa657">Languages.Computer</text><text x="547" y="224" fill="#484f58">:</text><text x="553" y="224" fill="#484f58">.............</text><text x="648" y="224" fill="#a5d6ff">HTML, CSS, YAML, JSON</text>
+<text x="380" y="246" fill="#484f58">. </text><text x="396" y="246" fill="#ffa657">Languages.Human</text><text x="522" y="246" fill="#484f58">:</text><text x="528" y="246" fill="#484f58">................</text><text x="648" y="246" fill="#a5d6ff">French, English</text>
+<text x="380" y="286" fill="#484f58">. </text><text x="396" y="286" fill="#ffa657">Hobbies.Software</text><text x="530" y="286" fill="#484f58">:</text><text x="536" y="286" fill="#484f58">...............</text><text x="648" y="286" fill="#a5d6ff">LLM Engineering, Open Source</text>
+<text x="380" y="308" fill="#484f58">. </text><text x="396" y="308" fill="#ffa657">Hobbies.Hardware</text><text x="530" y="308" fill="#484f58">:</text><text x="536" y="308" fill="#484f58">...............</text><text x="648" y="308" fill="#a5d6ff">Homelab, Mechanical Keyboards</text>
+<text x="380" y="348" font-weight="bold" fill="#c9d1d9">- Contact -</text>
+<text x="380" y="374" fill="#484f58">. </text><text x="396" y="374" fill="#ffa657">Email</text><text x="438" y="374" fill="#484f58">:</text><text x="444" y="374" fill="#484f58">..........................</text><text x="648" y="374" fill="#a5d6ff">zakary.azmani@icloud.com</text>
+<text x="380" y="396" fill="#484f58">. </text><text x="396" y="396" fill="#ffa657">GitHub</text><text x="446" y="396" fill="#484f58">:</text><text x="452" y="396" fill="#484f58">.........................</text><text x="648" y="396" fill="#a5d6ff">ZakITx</text>
 </svg>
