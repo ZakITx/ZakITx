@@ -34,7 +34,7 @@
 <text x="380" y="290" fill="#484f58">. </text><text x="396" y="290" fill="#ffa657">GitHub</text><text x="446" y="290" fill="#484f58">:</text><text x="434" y="290" fill="#484f58">.........................</text><text x="648" y="290" fill="#a5d6ff">ZakITx</text>
 <text x="380" y="322" font-weight="bold" fill="#c9d1d9">- GitHub Stats -</text>
 <text x="380" y="344" fill="#ffa657">Repos</text><text x="422" y="344" fill="#484f58">:</text><text x="426" y="344" fill="#484f58">..........................</text><text x="648" y="344" fill="#a5d6ff" id="repo_data">7</text>
-<text x="380" y="362" fill="#ffa657">Stars</text><text x="422" y="362" fill="#484f58">:</text><text x="426" y="362" fill="#484f58">..........................</text><text x="648" y="362" fill="#a5d6ff" id="star_data">6</text>
+<text x="380" y="362" fill="#ffa657">Stars</text><text x="422" y="362" fill="#484f58">:</text><text x="426" y="362" fill="#484f58">..........................</text><text x="648" y="362" fill="#a5d6ff" id="star_data">0</text>
 <text x="380" y="380" fill="#ffa657">Commits</text><text x="439" y="380" fill="#484f58">:</text><text x="443" y="380" fill="#484f58">........................</text><text x="648" y="380" fill="#a5d6ff" id="commit_data">62</text>
 <text x="380" y="398" fill="#ffa657">Contributed</text><text x="472" y="398" fill="#484f58">:</text><text x="476" y="398" fill="#484f58">....................</text><text x="648" y="398" fill="#a5d6ff" id="contrib_data">8</text>
 <text x="380" y="416" fill="#ffa657">Followers</text><text x="455" y="416" fill="#484f58">:</text><text x="459" y="416" fill="#484f58">......................</text><text x="648" y="416" fill="#a5d6ff" id="follower_data">2</text>
