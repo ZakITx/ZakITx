@@ -52,12 +52,14 @@ def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 # ---- layout engine --------------------------------------------------------
-keys  = [k for kind, p in ROWS if kind == 'key' for k in [p[0]]]
-vals  = [v for kind, p in ROWS if kind == 'key' for v in [p[1]]]
+PREFIX = 2 * CW            # width of the ". " bullet at the row start
+COLON  = CW                # width of the ":" drawn after each key
+keys  = [p[0] for kind, p in ROWS if kind == 'key']
+vals  = [p[1] for kind, p in ROWS if kind == 'key']
 max_key_w = max(len(k) for k in keys) * CW          # widest key
 max_val_w = max(len(v) for v in vals) * CW          # widest value
-LEADER = 26                                          # min dot-leader gap
-key_col  = max_key_w + LEADER                        # key+colon+leader column
+LEADER  = 26                                         # dot-leader width
+key_col = PREFIX + max_key_w + COLON + LEADER        # bullet+key+colon+leader
 content_w = key_col + max_val_w
 X    = (W - content_w) / 2                           # center the block
 VAL  = X + key_col
@@ -76,8 +78,9 @@ last_y = y - STEP                                   # baseline of the last row
 H = int(last_y + 40)                                # top ~46px, bottom ~40px
 
 def leaders(yv, key, t):
-    colon_x = int(X + len(key) * CW)
-    start   = int(colon_x + 6)
+    key_x   = X + PREFIX                          # key starts after the ". " bullet
+    colon_x = int(key_x + len(key) * CW)          # colon right after the key
+    start   = int(colon_x + COLON + 2)            # dots start after the colon
     ndots   = max(2, int((VAL - start) / CW))
     return (f'<text x="{colon_x}" y="{yv}" fill="{t["cc"]}">:</text>'
             f'<text x="{start}" y="{yv}" fill="{t["cc"]}">{"."*ndots}</text>')
@@ -98,8 +101,9 @@ def render(t):
                      f'- {payload} -</text>')
         elif kind == 'key':
             key, val = payload
+            key_x = int(X + PREFIX)
             p.append(f'<text x="{x}" y="{yv}" fill="{t["cc"]}">. </text>'
-                     f'<text x="{x+16}" y="{yv}" fill="{t["key"]}">{esc(key)}</text>'
+                     f'<text x="{key_x}" y="{yv}" fill="{t["key"]}">{esc(key)}</text>'
                      + leaders(yv, key, t)
                      + f'<text x="{int(VAL)}" y="{yv}" fill="{t["val"]}">{esc(val)}</text>')
     p.append('</svg>')
