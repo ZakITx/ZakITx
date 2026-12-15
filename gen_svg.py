@@ -1,66 +1,45 @@
 #!/usr/bin/env python3
 """Generate light_mode.svg + dark_mode.svg for the GitHub profile card.
 
-Static identity card (no stats section). Layout rules:
+Static identity card, no portrait (user dropped the ASCII art), no stats.
+Layout rules:
   * generic `monospace` (the old ConsolasFallback @font-face fell back to a
     proportional font off-Windows -> keys drifted, dot-leaders misaligned).
-  * every VALUE is pinned to absolute x=VAL so it forms one clean vertical
-    column regardless of font metrics.
-  * avatar is ASCII art generated from the real profile picture.
+  * a small layout engine picks X (key column) and VAL (value column) so the
+    whole key/leader/value block is horizontally centered in the card, and
+    every value shares one pinned x -> a clean vertical column.
   * only the personal (icloud) email is shown -- no pro/pasteur address.
-  * no GitHub Stats section.
 """
 
-AVATAR = [
-    'cocdcoooooooooooolllllolllloocloooooooooococ',
-    'coccoooocoolllloloollllllllooollllooooooococ',
-    'coooooocdoolollllolocoodcccolocolloooooooooc',
-    'oococoodollocolooddkxxkxkxkklNlloolooloooooc',
-    'oooooooollodccccdcoccdxkkkkkkMWWMNoooolooocd',
-    'ccoooooloocccooNMMWWWMldkxxdlMWWWWWlcllloooc',
-    'OxcoolllooocNMWWWMWMWWWlxxxkMWWWWWWMcolllooc',
-    'xOxclllllodlWWWWMMWWWMMdkkxoWWWWWMWNkooollod',
-    'd:,xoolloollWWWWWMMWMMlxkkxNWWWWMMWlxooolloc',
-    'od000clcccMllWWWWWWWWWokkxdMWWWWMWWlxNoolocc',
-    'olc0;0dckcMNcWWWMMWWWWcklNNlMWWWWWWlkNMlodoc',
-    'ooook;.kcoMMdcMWWMWWWWMNooNdkllMWWWNdMWooclc',
-    'odcodkxOdNWMokMWWWWMWMMMcklcdllNMWMddWokcooc',
-    'cdcdcccclNWMlkNWWWMMWNllNloNNlMoklNxllxkcodd',
-    'xddxkdooNNMWMcNWWWWNMWocolcddccx0olcNkclNccd',
-    'x0xocdolMNMMWNoMWWNMWWNxOxkkx;cldlMNcNWWNdoN',
-    'kdNldNooNoMWWWWMMWWXWWl;0dO0dkdckNMllxcNlllM',
-    'NcMNooNlNWWWWWXWWWWXXWNclckclolkkodx:;koNloo',
-    'WNlMclNllMMXWMWXWWNNNlNMMMNNNoxO;,,:kcxxNNlM',
-    "WWMloMoNlNloMMMMMMNNMMMNllNNo.dO:.'kk;dkoNMN",
-    'WWMMlMMcNlMloNNNNNNNNNllllNMc;x, :0;0d:kcllN',
-    'WWWWMlWNoNoWMlooNMNNMMMMMWWNdxOx0;xkllccNMWX',
-]
+FS  = 14          # main font size
+CW  = 8.43        # monospace char width at 14px (measured)
+NAME_FS = 18      # title font
+W   = 985         # card width (GitHub profile banner)
 
-FS   = 14
-CW   = 8.43
-AV_FS = 12
-AV_LH = 15
-AV_X  = 22
-AV_Y0 = 55
-X    = 380
-VAL  = 648
-W, H = 985, 432
-
+# logical rows: ('name'|'key'|'section'|'gap', text)
 ROWS = [
-    (72,  'name', 'Zakary Azmani'),
-    (116, 'key',  ('OS', 'macOS, Linux')),
-    (138, 'key',  ('Location', 'Paris, FR')),
-    (160, 'key',  ('Role', 'AI / LLM Engineer')),
-    (182, 'key',  ('IDE', 'VSCode')),
-    (222, 'key',  ('Languages.Programming', 'Python, TypeScript, SQL')),
-    (244, 'key',  ('Languages.Computer', 'HTML, CSS, YAML, JSON')),
-    (266, 'key',  ('Languages.Human', 'French, English')),
-    (306, 'key',  ('Hobbies.Software', 'LLM Engineering, Open Source')),
-    (328, 'key',  ('Hobbies.Hardware', 'Homelab, Mechanical Keyboards')),
-    (368, 'sec',  'Contact'),
-    (394, 'key',  ('Email', 'zakary.azmani@icloud.com')),
-    (416, 'key',  ('GitHub', 'ZakITx')),
+    ('name',    'Zakary Azmani'),
+    ('gap',     20),
+    ('key',     ('OS', 'macOS, Linux')),
+    ('key',     ('Location', 'Paris, FR')),
+    ('key',     ('Role', 'AI / LLM Engineer')),
+    ('key',     ('IDE', 'VSCode')),
+    ('gap',     13),
+    ('key',     ('Languages.Programming', 'Python, TypeScript, SQL')),
+    ('key',     ('Languages.Computer', 'HTML, CSS, YAML, JSON')),
+    ('key',     ('Languages.Human', 'French, English')),
+    ('gap',     13),
+    ('key',     ('Hobbies.Software', 'LLM Engineering, Open Source')),
+    ('key',     ('Hobbies.Hardware', 'Homelab, Mechanical Keyboards')),
+    ('key',     ('Hobbies.Music', 'Computer-Assisted Music Production, DJing')),
+    ('gap',     18),
+    ('section', 'Contact'),
+    ('gap',     12),
+    ('key',     ('Email', 'zakary.azmani@icloud.com')),
+    ('key',     ('GitHub', 'ZakITx')),
 ]
+
+STEP = 21         # vertical rhythm between rows
 
 THEMES = {
     'light_mode.svg': dict(bg='#f6f8fa', name='#24292f', cc='#c2cfde', key='#953800',
@@ -72,37 +51,63 @@ THEMES = {
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
+# ---- layout engine --------------------------------------------------------
+keys  = [k for kind, p in ROWS if kind == 'key' for k in [p[0]]]
+vals  = [v for kind, p in ROWS if kind == 'key' for v in [p[1]]]
+max_key_w = max(len(k) for k in keys) * CW          # widest key
+max_val_w = max(len(v) for v in vals) * CW          # widest value
+LEADER = 26                                          # min dot-leader gap
+key_col  = max_key_w + LEADER                        # key+colon+leader column
+content_w = key_col + max_val_w
+X    = (W - content_w) / 2                           # center the block
+VAL  = X + key_col
+TOP  = 64                                            # first baseline (name)
+
+# assign y per row
+y = TOP
+layout = []
+for kind, p in ROWS:
+    if kind == 'gap':
+        y += p
+        continue
+    layout.append((kind, p, y))
+    y += STEP
+last_y = y - STEP                                   # baseline of the last row
+H = int(last_y + 40)                                # top ~46px, bottom ~40px
+
+def leaders(yv, key, t):
+    colon_x = int(X + len(key) * CW)
+    start   = int(colon_x + 6)
+    ndots   = max(2, int((VAL - start) / CW))
+    return (f'<text x="{colon_x}" y="{yv}" fill="{t["cc"]}">:</text>'
+            f'<text x="{start}" y="{yv}" fill="{t["cc"]}">{"."*ndots}</text>')
+
 def render(t):
     p = []
     p.append('<?xml version="1.0" encoding="UTF-8"?>')
     p.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
              f'font-family="monospace" font-size="{FS}">')
     p.append(f'<rect width="{W}" height="{H}" fill="{t["bg"]}" rx="15"/>')
-    p.append(f'<text x="{AV_X}" y="{AV_Y0}" fill="{t["key"]}" font-size="{AV_FS}">')
-    for i, line in enumerate(AVATAR):
-        p.append(f'<tspan x="{AV_X}" dy="{AV_LH if i else 0}">{esc(line)}</tspan>')
-    p.append('</text>')
-    for y, kind, payload in ROWS:
+    for kind, payload, yv in layout:
+        x = int(X)
         if kind == 'name':
-            p.append(f'<text x="{X}" y="{y}" font-size="18" font-weight="bold" '
+            p.append(f'<text x="{x}" y="{yv}" font-size="{NAME_FS}" font-weight="bold" '
                      f'fill="{t["name"]}">{esc(payload)}</text>')
-        elif kind == 'sec':
-            p.append(f'<text x="{X}" y="{y}" font-weight="bold" fill="{t["name"]}">'
+        elif kind == 'section':
+            p.append(f'<text x="{x}" y="{yv}" font-weight="bold" fill="{t["name"]}">'
                      f'- {payload} -</text>')
         elif kind == 'key':
             key, val = payload
-            ndots = max(2, int((VAL - (X + len(key) * CW + 4)) / CW))
-            colon_x = int(X + 16 + len(key) * CW)
-            p.append(f'<text x="{X}" y="{y}" fill="{t["cc"]}">. </text>'
-                     f'<text x="{X+16}" y="{y}" fill="{t["key"]}">{esc(key)}</text>'
-                     f'<text x="{colon_x}" y="{y}" fill="{t["cc"]}">:</text>'
-                     f'<text x="{colon_x+6}" y="{y}" fill="{t["cc"]}">{"."*ndots}</text>'
-                     f'<text x="{VAL}" y="{y}" fill="{t["val"]}">{esc(val)}</text>')
+            p.append(f'<text x="{x}" y="{yv}" fill="{t["cc"]}">. </text>'
+                     f'<text x="{x+16}" y="{yv}" fill="{t["key"]}">{esc(key)}</text>'
+                     + leaders(yv, key, t)
+                     + f'<text x="{int(VAL)}" y="{yv}" fill="{t["val"]}">{esc(val)}</text>')
     p.append('</svg>')
     return '\n'.join(p)
 
 import os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+print(f"layout: X={X:.0f} VAL={VAL:.0f} key_col={key_col:.0f} H={H}")
 for fname, t in THEMES.items():
     open(fname, 'w').write(render(t))
     print('wrote', fname)
@@ -111,5 +116,7 @@ def strip(p):
     return re.sub(r'#[0-9a-f]{6}', 'C', open(p).read())
 assert strip('light_mode.svg') == strip('dark_mode.svg'), 'light/dark differ structurally'
 assert 'pasteur.fr' not in open('light_mode.svg').read(), 'pro email leaked!'
+assert 'Computer-Assisted Music Production' in open('light_mode.svg').read(), 'MAO missing'
+assert 'DJing' in open('light_mode.svg').read(), 'DJing missing'
 print('light/dark structurally identical: OK')
-print('no pro email: OK')
+print('no pro email / MAO / DJing present: OK')
