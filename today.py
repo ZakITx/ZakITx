@@ -17,7 +17,9 @@ def _token():
         print(f'[token] using ACCESS_TOKEN (len={len(acc)})')
         return acc
     gh = (os.environ.get('GITHUB_TOKEN') or '').strip()
+    names = sorted(k for k in os.environ if any(s in k.upper() for s in ('TOKEN', 'GITHUB')))
     print(f'[token] ACCESS_TOKEN empty -> GITHUB_TOKEN (len={len(gh)})')
+    print(f'[token] env names w/ TOKEN/GITHUB: {names}')
     return gh
 HEADERS = {'authorization': 'token ' + _token()}
 USER_NAME = (os.environ.get('USER_NAME') or '').strip() or 'ZakITx'
